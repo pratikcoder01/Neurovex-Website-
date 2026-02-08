@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EEG Monitor – Neurovex</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <script>(function(){var s=localStorage.getItem('neurovex-theme');var d=document.documentElement;d.setAttribute('data-theme',s==='dark'||(!s&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');})();</script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">Neurovex</a>
+      <div class="nav-links">
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        <a href="eeg-monitor.html" class="nav-link">EEG Monitor</a>
+        <a href="study-focus.html" class="nav-link">Study Focus</a>
+        <a href="games.html" class="nav-link">Games</a>
+        <a href="signin.html" class="nav-link">Sign In</a>
+        <button type="button" class="dark-mode-toggle" id="darkModeToggle" aria-label="Toggle dark mode"><span class="icon-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span><span class="icon-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></span></button>
+        <div class="mode-toggle"><span class="mode-label" id="modeLabel">Demo Mode</span><button type="button" id="modeBtn">Toggle</button></div>
+        <div class="session-status" id="sessionStatus"><span class="status-dot"></span><span class="status-text">Disconnected · Idle</span></div>
+      </div>
+    </div>
+  </nav>
+  <main id="main">
+    <div class="container section">
+      <a href="index.html" class="back-link">← Back to home</a>
+      <header class="page-header">
+        <h1>EEG Monitor</h1>
+        <p>Detailed signal visualization and multi-channel views. Connect hardware in Research Mode for live data.</p>
+      </header>
+      <div class="eeg-wrapper">
+        <p class="eeg-label">Channel 1 (Demo)</p>
+        <svg class="eeg-svg" viewBox="0 0 1000 180" preserveAspectRatio="none"><path id="eegPath" d="M0,90 L1000,90" fill="none" stroke="#2d6a9f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <p class="muted" style="margin-top:1rem;">Additional channels and hardware controls would appear here in a full deployment.</p>
+    </div>
+  </main>
+  <footer><div class="container">© Neurovex · Academic Research Interface</div></footer>
+  <script src="js/app.js"></script>
+</body>
+</html>

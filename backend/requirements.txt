@@ -1,0 +1,12 @@
+# Neurovex BCI Backend - Production dependencies
+# Python >= 3.10 recommended
+
+fastapi>=0.109.0
+uvicorn[standard]>=0.27.0
+websockets>=12.0
+numpy>=1.24.0
+scipy>=1.11.0
+pyserial>=3.5
+supabase>=2.3.0
+python-dotenv>=1.0.0
+pyjwt>=2.8.0

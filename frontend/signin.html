@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Sign in or create an account – Neurovex BCI Platform" />
+  <title>Sign In – Neurovex</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <script>
+    (function(){ var s=localStorage.getItem('neurovex-theme'); var d=document.documentElement; if(s==='dark'||(!s&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)) d.setAttribute('data-theme','dark'); else d.setAttribute('data-theme','light'); })();
+  </script>
+  <!-- Supabase Auth: set window.NEUROVEX_SUPABASE_ANON_KEY or use default (replace with your anon key from Supabase Dashboard) -->
+  <script>
+    window.NEUROVEX_SUPABASE_URL = window.NEUROVEX_SUPABASE_URL || 'https://tubwkiqgccemzcojvfpq.supabase.co';
+    window.NEUROVEX_SUPABASE_ANON_KEY = window.NEUROVEX_SUPABASE_ANON_KEY || 'sb_publishable_WhLhxfY5kJKAIwDCewEqmw_88sSz6tI';
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">Neurovex</a>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="index.html#feedback" class="nav-link">Feedback</a>
+        <a href="signin.html" class="nav-link">Sign In</a>
+        <button type="button" class="dark-mode-toggle" id="darkModeToggle" aria-label="Toggle dark mode">
+          <span class="icon-moon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+          <span class="icon-sun" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main">
+    <section class="auth-page">
+      <div class="auth-card">
+        <h1 class="section-heading" style="margin-top: 0;">Welcome</h1>
+        <p style="color: var(--muted); margin-bottom: var(--space-xl);">Sign in to your account or create a new one.</p>
+
+        <div class="auth-tabs" role="tablist" aria-label="Sign in or Sign up">
+          <button type="button" class="auth-tab active" role="tab" aria-selected="true" aria-controls="panel-signin" id="tab-signin">Sign In</button>
+          <button type="button" class="auth-tab" role="tab" aria-selected="false" aria-controls="panel-signup" id="tab-signup">Sign Up</button>
+        </div>
+
+        <div id="panel-signin" class="auth-form active" role="tabpanel" aria-labelledby="tab-signin">
+          <form id="signinForm" class="auth-form-inner">
+            <label for="signin-email">Email</label>
+            <input type="email" id="signin-email" name="email" autocomplete="email" required />
+            <label for="signin-password">Password</label>
+            <input type="password" id="signin-password" name="password" autocomplete="current-password" required />
+            <button type="submit" class="btn-submit" id="signinSubmit">Sign In</button>
+            <p class="message" id="signinMessage" role="status"></p>
+          </form>
+          <div class="auth-divider">Or continue with</div>
+          <div class="auth-social-btns">
+            <button type="button" class="btn-social btn-google" id="btnGoogle" aria-label="Sign in with Google">
+              <span class="social-icon" aria-hidden="true">
+                <!-- Google G logo (official style) -->
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+              </span>
+              <span>Continue with Google</span>
+            </button>
+            <button type="button" class="btn-social btn-facebook" id="btnFacebook" aria-label="Sign in with Facebook">
+              <span class="social-icon" aria-hidden="true">
+                <!-- Facebook f logo (official) -->
+                <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+              </span>
+              <span>Continue with Facebook</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="panel-signup" class="auth-form" role="tabpanel" aria-labelledby="tab-signup" hidden>
+          <form id="signupForm" class="auth-form-inner">
+            <label for="signup-name">Name</label>
+            <input type="text" id="signup-name" name="name" autocomplete="name" required />
+            <label for="signup-email">Email</label>
+            <input type="email" id="signup-email" name="email" autocomplete="email" required />
+            <label for="signup-password">Password</label>
+            <input type="password" id="signup-password" name="password" autocomplete="new-password" required minlength="6" />
+            <button type="submit" class="btn-submit" id="signupSubmit">Create account</button>
+            <p class="message" id="signupMessage" role="status"></p>
+          </form>
+          <div class="auth-divider">Or continue with</div>
+          <div class="auth-social-btns">
+            <button type="button" class="btn-social btn-google" id="btnGoogleSignup" aria-label="Sign up with Google">
+              <span class="social-icon" aria-hidden="true"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg></span>
+              <span>Continue with Google</span>
+            </button>
+            <button type="button" class="btn-social btn-facebook" id="btnFacebookSignup" aria-label="Sign up with Facebook">
+              <span class="social-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></span>
+              <span>Continue with Facebook</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© Neurovex · Academic Research Interface · Thakur Polytechnic</div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    (function() {
+      var tabSignin = document.getElementById('tab-signin');
+      var tabSignup = document.getElementById('tab-signup');
+      var panelSignin = document.getElementById('panel-signin');
+      var panelSignup = document.getElementById('panel-signup');
+      function showSignin() {
+        tabSignin.classList.add('active');
+        tabSignin.setAttribute('aria-selected', 'true');
+        tabSignup.classList.remove('active');
+        tabSignup.setAttribute('aria-selected', 'false');
+        panelSignin.classList.add('active');
+        panelSignin.removeAttribute('hidden');
+        panelSignup.classList.remove('active');
+        panelSignup.setAttribute('hidden', '');
+      }
+      function showSignup() {
+        tabSignup.classList.add('active');
+        tabSignup.setAttribute('aria-selected', 'true');
+        tabSignin.classList.remove('active');
+        tabSignin.setAttribute('aria-selected', 'false');
+        panelSignup.classList.add('active');
+        panelSignup.removeAttribute('hidden');
+        panelSignin.classList.remove('active');
+        panelSignin.setAttribute('hidden', '');
+      }
+      if (tabSignin) tabSignin.addEventListener('click', showSignin);
+      if (tabSignup) tabSignup.addEventListener('click', showSignup);
+
+      var signinForm = document.getElementById('signinForm');
+      var signupForm = document.getElementById('signupForm');
+      var signinMsg = document.getElementById('signinMessage');
+      var signupMsg = document.getElementById('signupMessage');
+      var signinSubmit = document.getElementById('signinSubmit');
+      var signupSubmit = document.getElementById('signupSubmit');
+
+      function showMessage(el, text, isError) {
+        if (!el) return;
+        el.textContent = text;
+        el.classList.add('show');
+        el.classList.toggle('error', !!isError);
+        setTimeout(function() { el.classList.remove('show'); }, 5000);
+      }
+
+      function setLoading(btn, loading) {
+        if (!btn) return;
+        btn.disabled = loading;
+        btn.textContent = loading ? 'Please wait…' : (btn === signinSubmit ? 'Sign In' : 'Create account');
+      }
+
+      var supabase = null;
+      try {
+        if (window.supabase && window.NEUROVEX_SUPABASE_URL && window.NEUROVEX_SUPABASE_ANON_KEY) {
+          supabase = window.supabase.createClient(window.NEUROVEX_SUPABASE_URL, window.NEUROVEX_SUPABASE_ANON_KEY);
+        }
+      } catch (e) {
+        console.warn('Supabase init:', e);
+      }
+
+      function redirectOnSuccess() {
+        var url = new URL(window.location.href);
+        var next = url.searchParams.get('next') || url.searchParams.get('redirect') || 'index.html';
+        window.location.href = next;
+      }
+
+      function handleAuthResult(result, msgEl, isSignup) {
+        if (result.error) {
+          setLoading(isSignup ? signupSubmit : signinSubmit, false);
+          showMessage(msgEl, result.error.message || 'Something went wrong.', true);
+          return;
+        }
+        showMessage(msgEl, isSignup ? 'Account created. Check your email to confirm.' : 'Signed in successfully.', false);
+        if (result.data.session) {
+          if (result.data.session.provider_token) {
+            try { localStorage.setItem('neurovex_sb_token', result.data.session.access_token); } catch (e) {}
+          }
+          setTimeout(redirectOnSuccess, 1200);
+        }
+      }
+
+      if (signinForm) {
+        signinForm.addEventListener('submit', function(e) {
+          e.preventDefault();
+          var email = document.getElementById('signin-email').value.trim();
+          var password = document.getElementById('signin-password').value;
+          if (!email || !password) {
+            showMessage(signinMsg, 'Please enter email and password.', true);
+            return;
+          }
+          if (supabase) {
+            setLoading(signinSubmit, true);
+            supabase.auth.signInWithPassword({ email: email, password: password })
+              .then(function(result) {
+                handleAuthResult(result, signinMsg, false);
+              })
+              .catch(function(err) {
+                setLoading(signinSubmit, false);
+                showMessage(signinMsg, err.message || 'Sign in failed.', true);
+              });
+          } else {
+            showMessage(signinMsg, 'Sign in requested. Configure Supabase to enable authentication.', false);
+          }
+        });
+      }
+
+      if (signupForm) {
+        signupForm.addEventListener('submit', function(e) {
+          e.preventDefault();
+          var name = document.getElementById('signup-name').value.trim();
+          var email = document.getElementById('signup-email').value.trim();
+          var password = document.getElementById('signup-password').value;
+          if (!name || !email || !password) {
+            showMessage(signupMsg, 'Please fill all fields.', true);
+            return;
+          }
+          if (supabase) {
+            setLoading(signupSubmit, true);
+            supabase.auth.signUp({
+              email: email,
+              password: password,
+              options: { data: { full_name: name } }
+            })
+              .then(function(result) {
+                handleAuthResult(result, signupMsg, true);
+              })
+              .catch(function(err) {
+                setLoading(signupSubmit, false);
+                showMessage(signupMsg, err.message || 'Sign up failed.', true);
+              });
+          } else {
+            showMessage(signupMsg, 'Sign up requested. Configure Supabase to enable registration.', false);
+          }
+        });
+      }
+
+      function doOAuth(provider) {
+        if (!supabase) {
+          showMessage(signinMsg, 'Configure Supabase and enable ' + provider + ' in Dashboard to use this.', true);
+          return;
+        }
+        var redirectTo = window.location.origin + window.location.pathname;
+        supabase.auth.signInWithOAuth({
+          provider: provider,
+          options: { redirectTo: redirectTo }
+        }).then(function(result) {
+          if (result.error) {
+            showMessage(signinMsg, result.error.message || 'OAuth failed.', true);
+            return;
+          }
+          if (result.data.url) {
+            window.location.href = result.data.url;
+          }
+        }).catch(function(err) {
+          showMessage(signinMsg, err.message || 'Something went wrong.', true);
+        });
+      }
+
+      [document.getElementById('btnGoogle'), document.getElementById('btnGoogleSignup')].forEach(function(btn) {
+        if (btn) btn.addEventListener('click', function() { doOAuth('google'); });
+      });
+      [document.getElementById('btnFacebook'), document.getElementById('btnFacebookSignup')].forEach(function(btn) {
+        if (btn) btn.addEventListener('click', function() { doOAuth('facebook'); });
+      });
+
+      if (supabase && window.location.hash && window.location.hash.indexOf('access_token') !== -1) {
+        supabase.auth.getSession().then(function() {
+          redirectOnSuccess();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
